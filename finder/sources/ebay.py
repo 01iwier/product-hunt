@@ -33,13 +33,20 @@ class Ebay:
         if not (cid and secret):
             log.info("eBay: EBAY_CLIENT_ID/EBAY_CLIENT_SECRET not set, skipping")
             return False
-        basic = base64.b64encode(f"{cid}:{secret}".encode()).decode()
-        r = self.s.post(f"{API}/identity/v1/oauth2/token", timeout=20,
-                        headers={"Authorization": f"Basic {basic}",
-                                 "Content-Type": "application/x-www-form-urlencoded"},
-                        data={"grant_type": "client_credentials",
-                              "scope": "https://api.ebay.com/oauth/api_scope"})
-        r.raise_for_status()
+        basic = base64.b64encode(f"{cid.strip()}:{secret.strip()}".encode()).decode()
+        try:
+            r = self.s.post(f"{API}/identity/v1/oauth2/token", timeout=20,
+                            headers={"Authorization": f"Basic {basic}",
+                                     "Content-Type": "application/x-www-form-urlencoded"},
+                            data={"grant_type": "client_credentials",
+                                  "scope": "https://api.ebay.com/oauth/api_scope"})
+        except requests.RequestException as e:
+            log.warning("eBay: login request failed (%s), skipping eBay this run", e)
+            return False
+        if not r.ok:
+            log.warning("eBay: keys rejected (HTTP %s: %s), skipping eBay this run. Check the secrets are the "
+                        "Production App ID / Cert ID and the keyset is active.", r.status_code, r.text[:150])
+            return False
         self.token = r.json()["access_token"]
         return True
 
