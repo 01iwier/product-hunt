@@ -1,0 +1,86 @@
+# Deal finder settings. All money is GBP.
+
+# Highest ALL-IN price (item + shipping + import VAT/fees estimate) that triggers an alert.
+# "new" covers new and open-box; "used" covers used and refurbished.
+caps:
+  32: { new: 400, used: 300 }   # 31.5"-32"
+  27: { new: 250, used: 200 }
+
+min_refresh_hz: 240
+# Anything cheaper than this all-in is almost certainly an accessory, a scam or a parts listing.
+min_sane_total_gbp: 100
+
+# Approved brands. Keys are the brand; values are words that identify it in a title.
+brands:
+  LG: [LG, ULTRAGEAR]
+  Samsung: [SAMSUNG, ODYSSEY]
+  ASUS: [ASUS, ROG, TUF]
+  MSI: [MSI]
+  Dell: [DELL, ALIENWARE]
+  Gigabyte: [GIGABYTE, AORUS]
+  AOC: [AOC, AGON]
+  Philips: [PHILIPS, EVNIA]
+  Acer: [ACER, PREDATOR, NITRO]
+  BenQ: [BENQ, MOBIUZ]
+  HP: [HP, OMEN]
+  Corsair: [CORSAIR, XENEON]
+  Sony: [SONY, INZONE]
+  Lenovo: [LENOVO, LEGION]
+
+# Used when a listing doesn't state shipping. Keyed by where the item ships from.
+shipping_estimates_gbp:
+  GB: 8
+  EU: 25
+  US: 60
+  other: 60
+
+import:
+  uk_vat: 0.20
+  courier_handling_gbp: 12      # couriers' fee for collecting import VAT
+  low_value_threshold_gbp: 135  # at or below this, VAT is charged at checkout with no courier fee
+
+# VAT already inside EU retail prices (removed, then UK VAT added, for EU shop deals)
+eu_vat:
+  DE: 0.19
+  FR: 0.20
+  NL: 0.21
+  IT: 0.22
+  ES: 0.21
+  PL: 0.23
+  default: 0.20
+
+pickup:
+  # Collection-only listings must be in London and this close to a station of the allowed modes.
+  anchor_postcode: "WC2N 5DU"   # central London, used for eBay's collection-radius search
+  ebay_radius_miles: 15
+  max_walk_to_station_m: 1200
+  modes: [tube]                 # could add: dlr, elizabeth-line, overground
+
+alerts:
+  max_per_run: 10
+  realert_on_drop_pct: 5        # alert again if a seen listing drops by at least this much
+
+sources:
+  ebay:
+    enabled: true
+    queries: ["oled monitor"]
+    include_auctions: false
+    markets:
+      - { id: EBAY_GB, label: eBay UK }
+      - { id: EBAY_DE, label: eBay DE }
+      - { id: EBAY_US, label: eBay US }
+  pepper:
+    enabled: true
+    feeds:
+      - { url: "https://www.hotukdeals.com/rss/new", label: HotUKDeals, origin: GB }
+      - { url: "https://www.mydealz.de/rss/new", label: MyDealz, origin: DE }
+      - { url: "https://www.dealabs.com/rss/new", label: Dealabs, origin: FR }
+  slickdeals:
+    enabled: true
+    queries: ["oled monitor"]
+  gumtree:
+    # Gumtree has bot protection and will often block GitHub's servers. If its log line keeps
+    # saying "no result tiles", run it from your PC instead (see README) and set enabled: false.
+    enabled: true
+    every_minutes: 30
+    queries: ["oled monitor"]

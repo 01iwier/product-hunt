@@ -1,0 +1,74 @@
+# Known flat/curved 16:9 OLED gaming monitors that meet the criteria:
+#   27" or 31.5-32", 1440p or 4K, >= 240 Hz, approved brand, VESA mount (native or via adapter),
+#   and an input that carries 4K >= 144 Hz (HDMI 2.1 and/or DisplayPort 1.4 with DSC or 2.1).
+# Every OLED of this class from 2023 on has HDMI 2.1 or DP with DSC, so the port rule holds for all of them;
+# `dp21: true` marks models that also have a DisplayPort 2.1 port.
+#
+# size: 27, 32, or [27, 32] for a model sold in both (size then read from the title).
+# patterns: regexes matched against the UPPER-CASED listing title; each must stand alone as a word
+# (so AW2725D won't match the non-OLED AW2725DM). Spaces in a pattern match any spacing or dash.
+#
+# Listings for models NOT in this file can still alert, through a stricter check of the specs in the title,
+# flagged "unverified model".
+
+models:
+  # ---------------- 32" 4K ----------------
+  - { brand: ASUS, name: ROG Swift PG32UCDM, size: 32, res: 4K, hz: 240, panel: QD-OLED, patterns: ['PG32UCDM\w*'] }
+  - { brand: ASUS, name: ROG Swift PG32UCDP, size: 32, res: 4K, hz: 240, panel: WOLED, notes: "dual-mode 1080p 480Hz", patterns: ['PG32UCDP'] }
+  - { brand: ASUS, name: ROG Strix XG32UCDS, size: 32, res: 4K, hz: 240, panel: QD-OLED, patterns: ['XG32UCDS'] }
+  - { brand: ASUS, name: ROG Strix XG32UCWMG, size: 32, res: 4K, hz: 240, panel: WOLED, patterns: ['XG32UCWMG'] }
+  - { brand: Dell, name: Alienware AW3225QF, size: 32, res: 4K, hz: 240, panel: QD-OLED, curved: true, patterns: ['AW3225QF'] }
+  - { brand: MSI, name: MPG 321URX QD-OLED, size: 32, res: 4K, hz: 240, panel: QD-OLED, patterns: ['321URX'] }
+  - { brand: MSI, name: MPG 322URX QD-OLED, size: 32, res: 4K, hz: 240, panel: QD-OLED, dp21: true, patterns: ['322URX'] }
+  - { brand: MSI, name: MAG 321UP QD-OLED, size: 32, res: 4K, hz: 240, panel: QD-OLED, dp21: true, patterns: ['321UP'] }
+  - { brand: MSI, name: MAG 321UPX QD-OLED, size: 32, res: 4K, hz: 240, panel: QD-OLED, patterns: ['321UPX'] }
+  - { brand: Gigabyte, name: AORUS FO32U2P, size: 32, res: 4K, hz: 240, panel: QD-OLED, dp21: true, patterns: ['FO32U2P'] }
+  - { brand: Gigabyte, name: AORUS FO32U2, size: 32, res: 4K, hz: 240, panel: QD-OLED, patterns: ['FO32U2'] }
+  - { brand: Gigabyte, name: MO32U, size: 32, res: 4K, hz: 240, panel: QD-OLED, patterns: ['MO32U\w*'] }
+  - { brand: Samsung, name: Odyssey OLED G8 (G80SH), size: [27, 32], res: 4K, hz: 240, panel: QD-OLED, notes: "sold in 27\" and 32\": check size", patterns: ['G80SH', 'LS(?:27|32)HG80\w*', 'S(?:27|32)HG80\w*'] }
+  - { brand: Samsung, name: Odyssey OLED G8 (G80SD), size: 32, res: 4K, hz: 240, panel: QD-OLED, patterns: ['G80SD', 'LS32DG80\w*', 'S32DG80\w*'] }
+  - { brand: LG, name: UltraGear 32GS95UE, size: 32, res: 4K, hz: 240, panel: WOLED, notes: "dual-mode 1080p 480Hz", patterns: ['32GS95U\w*'] }
+  - { brand: LG, name: UltraGear 32GX870A, size: 32, res: 4K, hz: 240, panel: WOLED, patterns: ['32GX870\w*'] }
+  - { brand: Philips, name: Evnia 32M2N8900, size: 32, res: 4K, hz: 240, panel: QD-OLED, patterns: ['32M2N8900\w*'] }
+  - { brand: HP, name: OMEN Transcend 32, size: 32, res: 4K, hz: 240, panel: QD-OLED, patterns: ['OMEN TRANSCEND 32'] }
+  - { brand: Lenovo, name: Legion Pro 32UD-10, size: 32, res: 4K, hz: 240, panel: QD-OLED, patterns: ['32UD 10'] }
+
+  # ---------------- 27" 4K ----------------
+  - { brand: ASUS, name: ROG Swift PG27UCDM, size: 27, res: 4K, hz: 240, panel: QD-OLED, patterns: ['PG27UCDM'] }
+  - { brand: ASUS, name: ROG Strix XG27UCDMG, size: 27, res: 4K, hz: 240, panel: QD-OLED, patterns: ['XG27UCDM\w*', 'XG27UQDM\w*'] }
+  - { brand: MSI, name: MPG 272URX QD-OLED, size: 27, res: 4K, hz: 240, panel: QD-OLED, dp21: true, patterns: ['272URX'] }
+  - { brand: Dell, name: Alienware AW2725Q, size: 27, res: 4K, hz: 240, panel: QD-OLED, patterns: ['AW2725Q'] }
+  - { brand: Samsung, name: Odyssey OLED G8 (G81SF), size: 27, res: 4K, hz: 240, panel: QD-OLED, patterns: ['G81SF', 'LS27FG81\w*', 'S27FG81\w*'] }
+
+  # ---------------- 27" 1440p ----------------
+  - { brand: LG, name: UltraGear 27GR95QE, size: 27, res: 1440p, hz: 240, panel: WOLED, patterns: ['27GR95QE\w*'] }
+  - { brand: LG, name: UltraGear 27GS95QE, size: 27, res: 1440p, hz: 240, panel: WOLED, patterns: ['27GS95QE\w*'] }
+  - { brand: LG, name: UltraGear 27GX790A, size: 27, res: 1440p, hz: 480, panel: WOLED, patterns: ['27GX790\w*'] }
+  - { brand: ASUS, name: ROG Swift PG27AQDM, size: 27, res: 1440p, hz: 240, panel: WOLED, patterns: ['PG27AQDM'] }
+  - { brand: ASUS, name: ROG Swift PG27AQDP, size: 27, res: 1440p, hz: 480, panel: WOLED, patterns: ['PG27AQDP'] }
+  - { brand: ASUS, name: ROG Strix XG27AQDMG, size: 27, res: 1440p, hz: 240, panel: WOLED, patterns: ['XG27AQDMG'] }
+  - { brand: ASUS, name: ROG Strix XG27AQDPG, size: 27, res: 1440p, hz: 500, panel: QD-OLED, patterns: ['XG27AQDPG'] }
+  - { brand: ASUS, name: ROG Strix XG27ACDNG, size: 27, res: 1440p, hz: 360, panel: QD-OLED, patterns: ['XG27ACDNG'] }
+  - { brand: MSI, name: MAG 271QPX QD-OLED, size: 27, res: 1440p, hz: 240, panel: QD-OLED, notes: "E2 = 240Hz, original = 360Hz", patterns: ['271QPX\w*'] }
+  - { brand: MSI, name: MAG 272QP QD-OLED X24, size: 27, res: 1440p, hz: 240, panel: QD-OLED, patterns: ['272QP\w*'] }
+  - { brand: MSI, name: MPG 271QRX QD-OLED, size: 27, res: 1440p, hz: 360, panel: QD-OLED, patterns: ['271QRX\w*'] }
+  - { brand: Samsung, name: Odyssey OLED G6 (G60SD), size: 27, res: 1440p, hz: 360, panel: QD-OLED, patterns: ['G60SD', 'LS27DG60\w*', 'S27DG60\w*'] }
+  - { brand: Samsung, name: Odyssey OLED G6 (G61SD), size: 27, res: 1440p, hz: 240, panel: QD-OLED, patterns: ['G61SD', 'LS27DG61\w*', 'S27DG61\w*'] }
+  - { brand: Samsung, name: Odyssey OLED G6 (G61SH), size: 27, res: 1440p, hz: 240, panel: QD-OLED, patterns: ['G61SH', 'LS27HG61\w*', 'S27HG61\w*'] }
+  - { brand: Samsung, name: Odyssey OLED G6 (G60SF), size: 27, res: 1440p, hz: 500, panel: QD-OLED, patterns: ['G60SF', 'LS27FG60\w*', 'S27FG60\w*'] }
+  - { brand: Dell, name: Alienware AW2725DF, size: 27, res: 1440p, hz: 360, panel: QD-OLED, patterns: ['AW2725DF'] }
+  - { brand: Dell, name: Alienware AW2725D, size: 27, res: 1440p, hz: 280, panel: QD-OLED, patterns: ['AW2725D'] }
+  - { brand: Gigabyte, name: AORUS FO27Q3, size: 27, res: 1440p, hz: 360, panel: QD-OLED, patterns: ['FO27Q3'] }
+  - { brand: Gigabyte, name: AORUS FO27Q2, size: 27, res: 1440p, hz: 240, panel: QD-OLED, patterns: ['FO27Q2'] }
+  - { brand: Gigabyte, name: AORUS FO27Q5P, size: 27, res: 1440p, hz: 500, panel: QD-OLED, patterns: ['FO27Q5P'] }
+  - { brand: Gigabyte, name: MO27Q2, size: 27, res: 1440p, hz: 240, panel: WOLED, patterns: ['MO27Q2'] }
+  - { brand: Gigabyte, name: MO27Q28G, size: 27, res: 1440p, hz: 280, panel: WOLED, patterns: ['MO27Q28G'] }
+  - { brand: AOC, name: AGON PRO AG276QZD, size: 27, res: 1440p, hz: 240, panel: WOLED, patterns: ['AG276QZD2?'] }
+  - { brand: AOC, name: AGON PRO AG276QSD, size: 27, res: 1440p, hz: 360, panel: QD-OLED, patterns: ['AG276QSD\w*'] }
+  - { brand: Philips, name: Evnia 27M2N8500, size: 27, res: 1440p, hz: 360, panel: QD-OLED, patterns: ['27M2N8500\w*'] }
+  - { brand: Philips, name: Evnia 27M2C5500W, size: 27, res: 1440p, hz: 240, panel: QD-OLED, patterns: ['27M2C5500W\w*'] }
+  - { brand: Acer, name: Predator X27U, size: 27, res: 1440p, hz: 240, panel: WOLED, patterns: ['X27U\w*'] }
+  - { brand: Corsair, name: XENEON 27QHD240, size: 27, res: 1440p, hz: 240, panel: WOLED, patterns: ['27QHD240'] }
+  - { brand: BenQ, name: MOBIUZ EX270QM, size: 27, res: 1440p, hz: 240, panel: WOLED, patterns: ['EX270QM'] }
+  - { brand: Sony, name: INZONE M10S, size: 27, res: 1440p, hz: 480, panel: WOLED, dp21: true, patterns: ['M10S'] }
+  - { brand: Lenovo, name: Legion Pro 27Q-10, size: 27, res: 1440p, hz: 240, panel: WOLED, patterns: ['27Q 10'] }
